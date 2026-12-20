@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Image Classifier</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Medical Image Classifier</h1>
+  <p>Upload a scan and the trained deep learning model tells you which class it belongs to.</p>
+</header>
+<main>
+  <section class="panel" id="try">
+    <h2>Try the model</h2>
+    <label class="drop" id="drop" for="file">
+      <img id="preview" alt="" hidden>
+      <span id="hint">Drop an image here or click to choose one</span>
+    </label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div id="result" hidden>
+      <p class="verdict"><span id="top-label"></span> <small id="top-prob"></small></p>
+      <div id="bars"></div>
+    </div>
+    <p class="error" id="error" hidden></p>
+    <p class="note">For learning purposes only. This is not a medical diagnosis.</p>
+  </section>
+
+  <section class="panel" id="perf">
+    <h2>Model performance</h2>
+    <div class="stats">
+      <div><b id="acc">-</b><span>validation accuracy</span></div>
+      <div><b id="ntrain">-</b><span>training images</span></div>
+      <div><b id="nval">-</b><span>validation images</span></div>
+    </div>
+    <h3>Accuracy per epoch</h3>
+    <canvas id="chart" width="560" height="240"></canvas>
+    <div class="legend"><i class="l1"></i>training <i class="l2"></i>validation</div>
+    <h3>Confusion matrix</h3>
+    <div class="scroll"><table id="matrix"></table></div>
+    <p class="error" id="info-error" hidden></p>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
